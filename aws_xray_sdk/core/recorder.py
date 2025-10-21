@@ -208,11 +208,11 @@ class AWSXRayRecorder(object):
             decision = self._sampler.should_trace()
 
         if not decision:
-            segment = DummySegment(seg_name)
-        else:
             segment = Segment(name=seg_name, traceid=traceid,
                               parent_id=parent_id)
             self._populate_runtime_context(segment, decision)
+        else:
+            segment = DummySegment(seg_name)
 
         self.context.put_segment(segment)
         return segment
